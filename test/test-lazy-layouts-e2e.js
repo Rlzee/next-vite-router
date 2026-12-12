@@ -46,6 +46,12 @@ export default function Page() { return React.createElement("p", null, "PAGE"); 
       root,
       logLevel: "silent",
       optimizeDeps: { noDiscovery: true, include: [] },
+      // Transform the v7 shim: Vite 5's SSR external loader cannot infer its
+      // named exports from the CommonJS re-export entry.
+      ssr: {
+        noExternal: ["react-router-dom", "react-router"],
+        resolve: { conditions: ["module-sync", "node"] },
+      },
       server: { middlewareMode: true, watch: null },
       plugins: [nextViteRouter({ lazyLayouts: true })],
     });
