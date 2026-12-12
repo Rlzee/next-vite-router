@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-12
+
 ### Added
 
 - Client-side flow control from `next-vite-router/routes`: `notFound()`,
@@ -13,8 +15,6 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
-- `RouteErrorBoundary` now catches every thrown value, including `null`, while
-  preserving reset behavior on retry and pathname navigation.
 - **`RouteErrorBoundary` now catches every thrown value, including `null`.**
   Error state is tracked separately from the captured value, so `error.tsx`
   renders reliably and navigation/reset still clears the boundary.
